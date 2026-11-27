@@ -1,0 +1,10 @@
+<?php
+require_once __DIR__ . '/includes/config.php';
+$photos = read_data('gallery');
+if (!$photos) { $photos=[
+ ['id'=>'seed1','image'=>'assets/images/hero.jpg','caption'=>'A moment in the chair'],['id'=>'seed2','image'=>'assets/images/salon-interior.jpg','caption'=>'Our welcoming space'],['id'=>'seed3','image'=>'assets/images/hair-styling.jpg','caption'=>'Hair styling inspiration'],['id'=>'seed4','image'=>'assets/images/braids.jpg','caption'=>'Protective styles'],['id'=>'seed5','image'=>'assets/images/nails.jpg','caption'=>'Nail care and detail'],['id'=>'seed6','image'=>'assets/images/makeup.jpg','caption'=>'Beauty and make-up'],['id'=>'seed7','image'=>'assets/images/beauty.jpg','caption'=>'A fresh beauty look'],['id'=>'seed8','image'=>'assets/images/gallery-team.jpg','caption'=>'Good energy, always'],['id'=>'seed9','image'=>'assets/images/events.jpg','caption'=>'Special moments']
+ ]; }
+$pageTitle='Gallery'; include 'includes/header.php'; ?>
+<section class="page-hero gallery-hero"><div class="wrap"><div class="section-kicker">THE LOOKBOOK</div><h1>Inspiration for<br><em>your next look.</em></h1><p>A glimpse of the styles, details and welcoming atmosphere that make One Love special.</p></div></section>
+<section class="wrap section"><div class="gallery-intro"><p>Bring a reference photo to your appointment, or show our team what you have in mind. We love collaborating on a look that feels like you.</p><a class="under-link" href="booking.php">Book a consultation ↗</a></div><div class="gallery-grid"><?php foreach($photos as $i=>$photo): ?><figure class="gallery-item gallery-item-<?= ($i%9)+1 ?>"><img src="<?= h($photo['image']) ?>" alt="<?= h($photo['caption']) ?> at One Love Saloon"><figcaption><?= h($photo['caption']) ?></figcaption></figure><?php endforeach; ?></div><p class="image-note">Some portfolio visuals are AI-assisted creative imagery used for inspiration. Please confirm the exact style and result with your stylist during consultation.</p></section>
+<?php include 'includes/footer.php'; ?>
